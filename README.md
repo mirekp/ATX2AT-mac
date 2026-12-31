@@ -3,6 +3,8 @@
 A Mac version of the Windows configuration tool for the
 [ATX2AT Smart Converter](https://github.com/x86fr/ATX2AT-Smart-Converter) by Sam Demeulemeester.
 
+![The ATX2AT window with status, settings and current limits](docs/screenshot.png)
+
 - Live voltage, current and maximum values
 - Power on and off
 - Screensaver, slow-blow delay, power button type and factory reset
