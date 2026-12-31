@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: make test
+
+  # Universal like the release builds, but signed ad hoc, so it needs no Apple credentials.
+  build:
+    runs-on: macos-26
+    timeout-minutes: 20
+    env:
+      UNIVERSAL: swift build -c release --arch arm64 --arch x86_64
+    steps:
+      - uses: actions/checkout@v7
+      - run: make app SWIFT_BUILD="$UNIVERSAL"
+      - run: make cli SWIFT_BUILD="$UNIVERSAL"
+      - name: Check the results
+        run: |
+          lipo build/ATX2AT.app/Contents/MacOS/ATX2AT -verify_arch arm64 x86_64
+          lipo build/cli/bin/atx2at -verify_arch arm64 x86_64
+          codesign --verify --strict build/ATX2AT.app
+          build/cli/bin/atx2at help
