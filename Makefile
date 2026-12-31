@@ -21,7 +21,7 @@ app: build/AppIcon.icns
 	mkdir -p $(APP)/Contents/MacOS $(APP)/Contents/Resources
 	cp "$$($(SWIFT_BUILD) --show-bin-path)/ATX2AT" $(APP)/Contents/MacOS/
 	cp Resources/Info.plist $(APP)/Contents/
-	cp Firmware/ucafw121.hex LICENSE build/AppIcon.icns $(APP)/Contents/Resources/
+	cp Firmware/ucafw121.hex LICENSE Resources/Credits.rtf build/AppIcon.icns $(APP)/Contents/Resources/
 	cp Firmware/LICENSE $(APP)/Contents/Resources/ucafw121-LICENSE
 	codesign --force $(SIGN) $(APP)
 

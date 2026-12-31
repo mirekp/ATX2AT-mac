@@ -5,6 +5,15 @@ import SwiftUI
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+
+    /// Hides the Edit menu. Removing it would also remove Cmd-C, Cmd-V and the other shortcuts
+    /// that the limit fields and the log need. SwiftUI can rebuild the menu, so check on every update.
+    func applicationDidUpdate(_ notification: Notification) {
+        let edit = NSApp.mainMenu?.items.first {
+            ($0.submenu?.indexOfItem(withTarget: nil, andAction: #selector(NSText.copy(_:))) ?? -1) >= 0
+        }
+        if let edit, !edit.isHidden { edit.isHidden = true }
+    }
 }
 
 @main

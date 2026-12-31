@@ -9,7 +9,7 @@ A Mac version of the Windows configuration tool for the
 - Power on and off
 - Screensaver, slow-blow delay, power button type and factory reset
 - Current limits for the selected DIP switch position
-- Firmware update to 1.21 (needs `brew install avrdude`)
+- Firmware update to 1.21 (needs `avrdude`, which Homebrew installs with the app or tool)
 
 ## Install
 
@@ -18,7 +18,13 @@ Needs macOS 14 or later, on Apple silicon or Intel. With [Homebrew](https://brew
     brew install --cask mirekp/tap/atx2at-app   # Mac app
     brew install mirekp/tap/atx2at              # command line tool
 
-Or download the app from the [releases](https://github.com/mirekp/ATX2AT-mac/releases).
+To update or remove them:
+
+    brew upgrade atx2at-app atx2at
+    brew uninstall atx2at-app atx2at
+
+Or download the app from the [releases](https://github.com/mirekp/ATX2AT-mac/releases). For firmware
+updates it also needs `brew install avrdude`.
 
 ## Build
 
