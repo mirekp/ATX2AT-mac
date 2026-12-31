@@ -9,6 +9,11 @@ code layout.
     make cli         # build build/cli/bin/atx2at
     make test        # tests, with a simulated converter
     make test-live   # reads from a real converter; quit the app first
+    make release     # signed and notarized app zip, for a GitHub release
+    make release-cli # the same for the command line tool
+
+The release commands upload to Apple and change the checksums that the Homebrew tap
+(`mirekp/homebrew-tap`) uses. Run them only when asked.
 
 Run `make test` after changing code. Run `make test-live` only when asked, because it needs the hardware.
 

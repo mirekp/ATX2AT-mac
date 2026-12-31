@@ -13,7 +13,7 @@ SIGN_ID ?= Developer ID Application
 NOTARY_PROFILE ?= atx2at
 ZIP = build/release/ATX2AT-$(VERSION).zip
 
-.PHONY: app cli install release run test test-live clean
+.PHONY: app cli install release release-cli run test test-live clean
 
 app: build/AppIcon.icns
 	$(SWIFT_BUILD) --product ATX2AT
@@ -32,9 +32,9 @@ build/AppIcon.icns: scripts/icon.swift
 
 # The firmware must be in ../share/atx2at, seen from the binary.
 cli:
-	swift build -c release --product atx2at-cli
+	$(SWIFT_BUILD) --product atx2at-cli
 	mkdir -p $(CLI)/bin $(CLI)/share/atx2at
-	install -m 755 "$$(swift build -c release --show-bin-path)/atx2at-cli" $(CLI)/bin/atx2at
+	install -m 755 "$$($(SWIFT_BUILD) --show-bin-path)/atx2at-cli" $(CLI)/bin/atx2at
 	install -m 644 Firmware/ucafw121.hex LICENSE $(CLI)/share/atx2at/
 	install -m 644 Firmware/LICENSE $(CLI)/share/atx2at/ucafw121-LICENSE
 
@@ -58,6 +58,18 @@ release:
 	spctl --assess --type execute --verbose build/release/ATX2AT.app
 	ditto -c -k --keepParent build/release/ATX2AT.app $(ZIP)
 	shasum -a 256 $(ZIP)
+
+# The same for the command line tool. A ticket cannot be stapled to it, so macOS looks it up online.
+CLI_NAME = atx2at-cli-$(VERSION)
+release-cli:
+	rm -rf build/release/$(CLI_NAME) build/release/$(CLI_NAME).zip
+	$(MAKE) cli CLI=build/release/$(CLI_NAME) \
+		SWIFT_BUILD="swift build -c release --arch arm64 --arch x86_64"
+	codesign --force --options runtime --timestamp --identifier com.dependency-injection.atx2at-cli \
+		--sign "$(SIGN_ID)" build/release/$(CLI_NAME)/bin/atx2at
+	ditto -c -k --keepParent build/release/$(CLI_NAME) build/release/$(CLI_NAME).zip
+	xcrun notarytool submit build/release/$(CLI_NAME).zip --keychain-profile "$(NOTARY_PROFILE)" --wait
+	shasum -a 256 build/release/$(CLI_NAME).zip
 
 run: app
 	open $(APP)

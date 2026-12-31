@@ -1,7 +1,7 @@
 # ATX2AT for Mac
 
 A Mac version of the Windows configuration tool for the
-[ATX2AT Smart Converter](https://github.com/x86fr/ATX2AT-Smart-Converter) by Sam "Doc TB" Demeulemeester.
+[ATX2AT Smart Converter](https://github.com/x86fr/ATX2AT-Smart-Converter) by Sam Demeulemeester.
 
 - Live voltage, current and maximum values
 - Power on and off
@@ -9,16 +9,24 @@ A Mac version of the Windows configuration tool for the
 - Current limits for the selected DIP switch position
 - Firmware update to 1.21 (needs `brew install avrdude`)
 
-Needs macOS 14 or later, and Xcode to build.
+## Install
+
+Needs macOS 14 or later, on Apple silicon or Intel. With [Homebrew](https://brew.sh):
+
+    brew install --cask mirekp/tap/atx2at-app   # Mac app
+    brew install mirekp/tap/atx2at              # command line tool
+
+Or download the app from the [releases](https://github.com/mirekp/ATX2AT-mac/releases).
+
+## Build
+
+Needs Xcode.
 
     make run         # build and open build/ATX2AT.app
     make test        # tests, with a simulated converter
     make test-live   # read-only test with a real converter
 
 ## Command line
-
-    make cli            # build build/cli/bin/atx2at
-    sudo make install   # copy it to /usr/local, or set PREFIX=...
 
     atx2at status       # --json for scripts
     atx2at watch        # live readings until Ctrl-C
@@ -27,6 +35,11 @@ Needs macOS 14 or later, and Xcode to build.
     atx2at help         # everything else
 
 It does the same as the app. Quit the app first, because only one program can use the converter at a time.
+
+To build it yourself:
+
+    make cli            # build build/cli/bin/atx2at
+    sudo make install   # copy it to /usr/local, or set PREFIX=...
 
 ## Differences from the Windows tool
 
